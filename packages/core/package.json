@@ -1,0 +1,35 @@
+{
+  "name": "fnvault",
+  "version": "0.1.0",
+  "description": "Encrypt .env files for safe git commits. AES-256-GCM, zero dependencies, no cloud.",
+  "keywords": ["env", "encrypt", "dotenv", "environment", "secrets", "git", "security", "vault", "aes"],
+  "license": "MIT",
+  "author": "fnrhombus",
+  "repository": { "type": "git", "url": "https://github.com/fnrhombus/fnvault" },
+  "bugs": { "url": "https://github.com/fnrhombus/fnvault/issues" },
+  "homepage": "https://github.com/fnrhombus/fnvault#readme",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": { "fnvault": "./dist/cli.js" },
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    }
+  },
+  "files": ["dist"],
+  "sideEffects": false,
+  "engines": { "node": ">=20" },
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  }
+}
